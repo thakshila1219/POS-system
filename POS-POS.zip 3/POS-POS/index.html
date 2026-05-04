@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POS Pro - Point of Sale</title>
+    <!-- Modern Output Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2> POS<span class="text-primary">System</span></h2>
+            </div>
+            <ul class="nav-links">
+                <li class="nav-item active" data-section="dashboard-section">
+                    <i class="fa-solid fa-chart-pie"></i> Dashboard
+                </li>
+                <li class="nav-item" data-section="customer-section">
+                    <i class="fa-solid fa-users"></i> Customers
+                </li>
+                <li class="nav-item" data-section="item-section">
+                    <i class="fa-solid fa-boxes-stacked"></i> Items
+                </li>
+                <li class="nav-item" data-section="order-section">
+                    <i class="fa-solid fa-cart-shopping"></i> Place Order
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="top-header">
+                <div class="header-titles">
+                    <h1 id="page-title">Dashboard</h1>
+                    <p id="page-subtitle">Welcome to POS System</p>
+                </div>
+                <div class="header-actions">
+                    <div class="date-time-display">
+                        <i class="fa-regular fa-clock"></i> <span id="current-time">00:00:00</span>
+                    </div>
+                    <div class="user-profile">
+                        <img src="https://ui-avatars.com/api/?name=Admin&background=6366f1&color=fff" alt="Admin">
+                        <div class="user-info">
+                            <span class="user-name">Admin User</span>
+                            <span class="user-role">Manager</span>
+                        </div>
+                    </div>
+                    <button id="btn-logout" class="btn btn-danger"
+                        style="margin-left: 1rem; display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem;">
+                        <i class="fa-solid fa-right-from-bracket"></i> Logout
+                    </button>
+                </div>
+            </header>
+
+            <!-- Sections Container -->
+            <div class="content-sections">
+                <!-- Dashboard Section -->
+                <section id="dashboard-section" class="section active-section fade-in">
+                    <div class="dashboard-cards">
+                        <div class="card glass-card">
+                            <div class="card-icon icon-blue"><i class="fa-solid fa-users"></i></div>
+                            <div class="card-info">
+                                <h3>Total Customers</h3>
+                                <p id="dashboard-customer-count">0</p>
+                            </div>
+                        </div>
+                        <div class="card glass-card">
+                            <div class="card-icon icon-orange"><i class="fa-solid fa-boxes-stacked"></i></div>
+                            <div class="card-info">
+                                <h3>Total Items</h3>
+                                <p id="dashboard-item-count">0</p>
+                            </div>
+                        </div>
+                        <div class="card glass-card">
+                            <div class="card-icon icon-purple"><i class="fa-solid fa-cart-shopping"></i></div>
+                            <div class="card-info">
+                                <h3>Total Orders</h3>
+                                <p id="dashboard-order-count">0</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- MEEKA THAMAI ALUTH KOTASA: Popular Food Items Section -->
+                    <div class="food-items-section" style="margin-top: 2rem;">
+                        <div class="section-header"
+                            style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                            <h2 style="font-size: 1.4rem; font-weight: 600;">Popular Food Items</h2>
+                            <button class="btn btn-primary" style="font-size: 0.8rem; padding: 0.4rem 1rem;">View
+                                All</button>
+                        </div>
+
+                        <div class="food-grid"
+                            style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1.5rem;">
+                            <!-- Burger -->
+                            <div class="food-card"
+                                style="background: rgb(0, 0, 0); border-radius: 15px; overflow: hidden; border: 1px solid #050505; transition: transform 0.3s ease;">
+                                <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=500"
+                                    alt="Burger" style="width: 100%; height: 150px; object-fit: cover;">
+                                <div style="padding: 1rem;">
+                                    <h4 style="margin: 0; font-size: 1rem;"> Burger</h4>
+                                    <p style="color: #6366f1; font-weight: 700; margin: 0.5rem 0;">Rs. 1,250.00</p>
+                                    <span
+                                        style="background: #060606; padding: 3px 10px; border-radius: 20px; font-size: 0.75rem;">Fast
+                                        Food</span>
+                                </div>
+                            </div>
+                            <!-- Pizza -->
+                            <div class="food-card"
+                                style="background: rgb(9, 9, 9); border-radius: 15px; overflow: hidden; border: 1px solid #0a0a0a; transition: transform 0.3s ease;">
+                                <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=500"
+                                    alt="Pizza" style="width: 100%; height: 150px; object-fit: cover;">
+                                <div style="padding: 1rem;">
+                                    <h4 style="margin: 0; font-size: 1rem;"> Pizza</h4>
+                                    <p style="color: #6366f1; font-weight: 700; margin: 0.5rem 0;">Rs. 2,800.00</p>
+                                    <span
+                                        style="background: #050505; padding: 3px 10px; border-radius: 20px; font-size: 0.75rem;">Italian</span>
+                                </div>
+                            </div>
+
+                            <!-- 1. Sushi Roll -->
+                            <div class="food-card"
+                                style="background: rgb(5, 5, 5); border-radius: 15px; overflow: hidden; border: 1px solid #0a0a0b; transition: transform 0.3s ease;">
+                                <img src="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?q=80&w=500"
+                                    alt="Sushi" style="width: 100%; height: 150px; object-fit: cover;">
+                                <div style="padding: 1rem;">
+                                    <h4 style="margin: 0; font-size: 1rem;"> Sushi</h4>
+                                    <p style="color: #6366f1; font-weight: 700; margin: 0.5rem 0;">Rs. 2,450.00</p>
+                                    <span
+                                        style="background: #0b0c0c; padding: 3px 10px; border-radius: 20px; font-size: 0.75rem;">Japanese</span>
+                                </div>
+                            </div>
+
+                            <!-- 2. Grilled Steak -->
+                            <div class="food-card"
+                                style="background: rgb(18, 18, 18); border-radius: 15px; overflow: hidden; border: 1px solid #060607; transition: transform 0.3s ease;">
+                                <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=500"
+                                    alt="Steak" style="width: 100%; height: 150px; object-fit: cover;">
+                                <div style="padding: 1rem;">
+                                    <h4 style="margin: 0; font-size: 1rem;">Grilled Ribeye Steak</h4>
+                                    <p style="color: #6366f1; font-weight: 700; margin: 0.5rem 0;">Rs. 4,200.00</p>
+                                    <span
+                                        style="background: #131313; padding: 3px 10px; border-radius: 20px; font-size: 0.75rem;">Western</span>
+                                </div>
+                            </div>
+
+                            <!-- 3. Chocolate Brownie -->
+                            <div class="food-card"
+                                style="background: rgb(19, 19, 19); border-radius: 15px; overflow: hidden; border: 1px solid #08090b; transition: transform 0.3s ease;">
+                                <img src="https://images.unsplash.com/photo-1564355808539-22fda35bed7e?q=80&w=500"
+                                    alt="Dessert" style="width: 100%; height: 150px; object-fit: cover;">
+                                <div style="padding: 1rem;">
+                                    <h4 style="margin: 0; font-size: 1rem;"> Brownie</h4>
+                                    <p style="color: #6366f1; font-weight: 700; margin: 0.5rem 0;">Rs. 850.00</p>
+                                    <span
+                                        style="background: #0a0a0a; padding: 3px 10px; border-radius: 20px; font-size: 0.75rem;">Dessert</span>
+                                </div>
+                            </div>
+
+                            <!-- 4. Fresh Salad -->
+                            <div class="food-card"
+                                style="background: rgb(12, 12, 12); border-radius: 15px; overflow: hidden; border: 1px solid #101215; transition: transform 0.3s ease;">
+                                <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=500"
+                                    alt="Salad" style="width: 100%; height: 150px; object-fit: cover;">
+                                <div style="padding: 1rem;">
+                                    <h4 style="margin: 0; font-size: 1rem;">Salad</h4>
+                                    <p style="color: #6366f1; font-weight: 700; margin: 0.5rem 0;">Rs. 1,100.00</p>
+                                    <span
+                                        style="background: #030303; padding: 3px 10px; border-radius: 20px; font-size: 0.75rem;">Healthy</span>
+                                </div>
+                            </div>
+
+                            <!-- 5. Tacos -->
+                            <div class="food-card"
+                                style="background: rgb(10, 10, 10); border-radius: 15px; overflow: hidden; border: 1px solid #070808; transition: transform 0.3s ease;">
+                                <img src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?q=80&w=500"
+                                    alt="Tacos" style="width: 100%; height: 150px; object-fit: cover;">
+                                <div style="padding: 1rem;">
+                                    <h4 style="margin: 0; font-size: 1rem;">Tacos</h4>
+                                    <p style="color: #6366f1; font-weight: 700; margin: 0.5rem 0;">Rs. 1,400.00</p>
+                                    <span
+                                        style="background: #070707; padding: 3px 10px; border-radius: 20px; font-size: 0.75rem;">Mexican</span>
+                                </div>
+                            </div>
+
+                            <!-- Pasta -->
+                            <div class="food-card"
+                                style="background: rgb(22, 21, 21); border-radius: 15px; overflow: hidden; border: 1px solid #040404; transition: transform 0.3s ease;">
+                                <img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?q=80&w=500"
+                                    alt="Pasta" style="width: 100%; height: 150px; object-fit: cover;">
+                                <div style="padding: 1rem;">
+                                    <h4 style="margin: 0; font-size: 1rem;"> Pasta</h4>
+                                    <p style="color: #6366f1; font-weight: 700; margin: 0.5rem 0;">Rs. 1,650.00</p>
+                                    <span
+                                        style="background: #060606; padding: 3px 10px; border-radius: 20px; font-size: 0.75rem;">Pasta</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Customer Section -->
+                <section id="customer-section" class="section fade-in" style="display: none;">
+                    <div class="split-layout">
+                        <!-- Form Panel -->
+                        <div class="form-panel glass-panel">
+                            <h2><i class="fa-solid fa-user-plus text-primary"></i> Customer Management</h2>
+                            <form id="customer-form">
+                                <div class="form-group">
+                                    <label for="cust-id">Customer ID</label>
+                                    <input type="text" id="cust-id" name="cust-id" placeholder="C001"
+                                        autocomplete="off">
+                                    <span class="error-msg" id="cust-id-error"></span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="cust-name">Full Name</label>
+                                    <input type="text" id="cust-name" name="cust-name" placeholder="John Doe"
+                                        autocomplete="off">
+                                    <span class="error-msg" id="cust-name-error"></span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="cust-address">Address</label>
+                                    <input type="text" id="cust-address" name="cust-address"
+                                        placeholder="123 Street, City" autocomplete="off">
+                                    <span class="error-msg" id="cust-address-error"></span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="cust-salary">Salary (Rs.)</label>
+                                    <input type="number" id="cust-salary" name="cust-salary" placeholder="50000.00"
+                                        autocomplete="off">
+                                    <span class="error-msg" id="cust-salary-error"></span>
+                                </div>
+                                <div class="form-actions">
+                                    <button type="button" id="btn-save-customer" class="btn btn-primary"><i
+                                            class="fa-solid fa-floppy-disk"></i> Save</button>
+                                    <button type="button" id="btn-update-customer" class="btn btn-warning"><i
+                                            class="fa-solid fa-pen-to-square"></i> Update</button>
+                                    <button type="button" id="btn-delete-customer" class="btn btn-danger"><i
+                                            class="fa-solid fa-trash"></i> Delete</button>
+                                    <button type="button" id="btn-clear-customer" class="btn btn-secondary"><i
+                                            class="fa-solid fa-broom"></i> Clear</button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- Table Panel -->
+                        <div class="table-panel glass-panel">
+                            <div class="table-header-action">
+                                <h2><i class="fa-solid fa-list text-primary"></i> Customers List</h2>
+                                <div class="search-bar">
+                                    <i class="fa-solid fa-magnifying-glass"></i>
+                                    <input type="text" id="search-customer" placeholder="Search by ID or Name...">
+                                </div>
+                            </div>
+                            <div class="table-responsive">
+                                <table id="customer-table" class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Name</th>
+                                            <th>Address</th>
+                                            <th>Salary</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="customer-tbody">
+                                        <!-- Data populated via JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Item Section -->
+                <section id="item-section" class="section fade-in" style="display: none;">
+                    <div class="split-layout">
+                        <!-- Form Panel -->
+                        <div class="form-panel glass-panel">
+                            <h2><i class="fa-solid fa-box-open text-primary"></i> Item Management</h2>
+                            <form id="item-form">
+                                <div class="form-group">
+                                    <label for="item-code">Item Code</label>
+                                    <input type="text" id="item-code" name="item-code" placeholder="I001"
+                                        autocomplete="off">
+                                    <span class="error-msg" id="item-code-error"></span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="item-name">Item Name</label>
+                                    <input type="text" id="item-name" name="item-name" placeholder="Burger"
+                                        autocomplete="off">
+                                    <span class="error-msg" id="item-name-error"></span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="item-price">Unit Price (Rs.)</label>
+                                    <input type="number" id="item-price" name="item-price" placeholder="150.00"
+                                        autocomplete="off">
+                                    <span class="error-msg" id="item-price-error"></span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="item-qty">Quantity On Hand</label>
+                                    <input type="number" id="item-qty" name="item-qty" placeholder="50"
+                                        autocomplete="off">
+                                    <span class="error-msg" id="item-qty-error"></span>
+                                </div>
+                                <div class="form-actions">
+                                    <button type="button" id="btn-save-item" class="btn btn-primary"><i
+                                            class="fa-solid fa-floppy-disk"></i> Save</button>
+                                    <button type="button" id="btn-update-item" class="btn btn-warning"><i
+                                            class="fa-solid fa-pen-to-square"></i> Update</button>
+                                    <button type="button" id="btn-delete-item" class="btn btn-danger"><i
+                                            class="fa-solid fa-trash"></i> Delete</button>
+                                    <button type="button" id="btn-clear-item" class="btn btn-secondary"><i
+                                            class="fa-solid fa-broom"></i> Clear</button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- Table Panel -->
+                        <div class="table-panel glass-panel">
+                            <div class="table-header-action">
+                                <h2><i class="fa-solid fa-list text-primary"></i> Items List</h2>
+                                <div class="search-bar">
+                                    <i class="fa-solid fa-magnifying-glass"></i>
+                                    <input type="text" id="search-item" placeholder="Search by Code or Name...">
+                                </div>
+                            </div>
+                            <div class="table-responsive">
+                                <table id="item-table" class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Code</th>
+                                            <th>Name</th>
+                                            <th>Price</th>
+                                            <th>Qty On Hand</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="item-tbody">
+                                        <!-- Data populated via JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Order Section -->
+                <section id="order-section" class="section fade-in" style="display: none;">
+                    <div class="order-layout">
+                        <!-- Top Invoice Details -->
+                        <div class="order-panel glass-panel span-full">
+                            <div class="order-header-row">
+                                <div class="form-group mb-0">
+                                    <label>Order ID:</label>
+                                    <input type="text" id="order-id" class="readonly-input highlight-readonly" readonly>
+                                </div>
+                                <div class="form-group mb-0">
+                                    <label>Date:</label>
+                                    <input type="text" id="order-date" class="readonly-input highlight-readonly"
+                                        readonly>
+                                </div>
+                                <div class="search-order-group">
+                                    <input type="text" id="search-order-id" placeholder="Search Order ID...">
+                                    <button type="button" id="btn-search-order" class="btn btn-info"><i
+                                            class="fa-solid fa-magnifying-glass"></i> Search</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Order History Section -->
+                        <div class="history-container mt-5">
+                            <h3 class="mb-4">Order History</h3>
+                            <div class="table-responsive">
+                                <table class="table table-hover table-bordered custom-history-table">
+                                    <thead class="table-dark">
+                                        <tr>
+                                            <th>Order ID</th>
+                                            <th>Date</th>
+                                            <th>Customer Name</th>
+                                            <th>Sub Total</th>
+                                            <th>Discount (%)</th>
+                                            <th>Grand Total</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="history-tbody">
+                                        <!-- Data will be loaded here via JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Customer Selection -->
+                        <div class="order-panel glass-panel">
+                            <h3><i class="fa-solid fa-user-circle"></i> Customer Details</h3>
+                            <div class="form-group search-group">
+                                <label for="order-cust-id">Select Customer</label>
+                                <select id="order-cust-id">
+                                    <option value="" disabled selected>Select a customer...</option>
+                                </select>
+                            </div>
+                            <div class="info-grid">
+                                <div>
+                                    <p class="label-info">Name:</p>
+                                    <p class="val-info" id="order-cust-name">-</p>
+                                </div>
+                                <div>
+                                    <p class="label-info">Salary (Rs.):</p>
+                                    <p class="val-info" id="order-cust-salary">-</p>
+                                </div>
+                                <div class="col-span-2">
+                                    <p class="label-info">Address:</p>
+                                    <p class="val-info text-truncate" id="order-cust-address">-</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Item Selection -->
+                        <div class="order-panel glass-panel">
+                            <h3><i class="fa-solid fa-box-open"></i> Item Details</h3>
+                            <div class="form-group search-group">
+                                <label for="order-item-code">Select Item</label>
+                                <select id="order-item-code">
+                                    <option value="" disabled selected>Select an item...</option>
+                                </select>
+                            </div>
+                            <div class="info-grid item-grid">
+                                <div>
+                                    <p class="label-info">Item Name:</p>
+                                    <p class="val-info" id="order-item-name">-</p>
+                                </div>
+                                <div>
+                                    <p class="label-info">Unit Price (Rs.):</p>
+                                    <p class="val-info" id="order-item-price">-</p>
+                                </div>
+                                <div>
+                                    <p class="label-info">Qty On Hand:</p>
+                                    <p class="val-info" id="order-item-qty">-</p>
+                                </div>
+                                <div class="form-group add-qty-group">
+                                    <label for="order-buy-qty">Buy Quantity</label>
+                                    <div class="add-to-cart-wrap">
+                                        <input type="number" id="order-buy-qty" placeholder="0" autocomplete="off">
+                                        <button type="button" id="btn-add-cart" class="btn btn-warning"><i
+                                                class="fa-solid fa-cart-plus"></i> Add</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Cart Table -->
+                        <div class="table-panel glass-panel span-full">
+                            <div class="table-responsive" style="max-height: 250px;">
+                                <table id="cart-table" class="data-table outline-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Item Code</th>
+                                            <th>Item Name</th>
+                                            <th>Price (Rs.)</th>
+                                            <th>Quantity</th>
+                                            <th>Total (Rs.)</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="cart-tbody">
+                                        <tr class="empty-state-row">
+                                            <td colspan="6" class="text-center text-muted"><i
+                                                    class="fa-solid fa-cart-shopping mb-2"></i><br>Cart is empty. Add
+                                                items to proceed.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Checkout Details -->
+                        <div class="checkout-panel glass-panel span-full">
+                            <div class="checkout-stats">
+                                <div class="total-wrap">
+                                    <h1 class="grand-total-text">Total: <span class="currency">Rs.</span> <span
+                                            id="lbl-total">0.00</span></h1>
+                                    <h3 class="sub-total-text text-danger">Sub Total: <span class="currency">Rs.</span>
+                                        <span id="lbl-sub-total">0.00</span></h3>
+                                </div>
+                                <div class="checkout-actions">
+                                    <div class="form-group mb-0">
+                                        <label>Cash (Rs.)</label>
+                                        <input type="number" id="txt-cash" placeholder="0.00" autocomplete="off">
+                                    </div>
+                                    <div class="form-group mb-0">
+                                        <label>Discount (%)</label>
+                                        <input type="number" id="txt-discount" placeholder="0" autocomplete="off">
+                                    </div>
+                                    <div class="form-group mb-0">
+                                        <label>Balance (Rs.)</label>
+                                        <input type="number" id="txt-balance"
+                                            class="readonly-input text-danger input-large" placeholder="0.00" readonly>
+                                    </div>
+                                    <button type="button" id="btn-place-order" class="btn btn-success btn-large"><i
+                                            class="fa-solid fa-check-double"></i> Purchase</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="db/database.js"></script>
+    <script src="models/Customer.js"></script>
+    <script src="models/Item.js"></script>
+    <script src="models/Order.js"></script>
+    <script src="models/CartItem.js"></script>
+    <script src="controllers/NavigationController.js"></script>
+    <script src="controllers/CustomerController.js"></script>
+    <script src="controllers/ItemController.js"></script>
+    <script src="controllers/OrderController.js"></script>
+</body>
+
+</html>
